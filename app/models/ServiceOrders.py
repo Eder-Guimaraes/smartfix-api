@@ -11,7 +11,7 @@ class ServiceOrder(Base):
     id: Mapped[int] = mapped_column(primary_key=True, index=True)
 
     client_id: Mapped[int] = mapped_column(ForeignKey("clients.id"), index=True)
-    technician_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=True, index=True)
+    technician_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True, index=True)
 
     brand: Mapped[str] = mapped_column(String(50))
     model: Mapped[str] = mapped_column(String(100))

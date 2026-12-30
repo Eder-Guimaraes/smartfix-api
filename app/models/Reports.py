@@ -1,14 +1,14 @@
 from database.database import Base
 from sqlalchemy.orm import Mapped, mapped_column
-from datetime import datetime, UTC, timedelta
-from sqlalchemy import DateTime, Enum, String, Text, ForeignKey
+from datetime import datetime, UTC
+from sqlalchemy import DateTime, Text, ForeignKey
 
 class Report(Base):
     __tablename__ = "reports"
 
     id: Mapped[int] = mapped_column(primary_key=True, index=True)
 
-    service_order_id: Mapped[int] = mapped_column(ForeignKey("service_orders.id"), index=True)
+    service_order_id: Mapped[int] = mapped_column(ForeignKey("service_orders.id"), index=True, unique=True)
 
     diagnosis: Mapped[str] = mapped_column(Text)
     service_performed: Mapped[str] = mapped_column(Text)
